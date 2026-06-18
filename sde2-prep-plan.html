@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SDE-2 Interview Prep Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07090f;
+    --surface: #0f1219;
+    --surface2: #161b26;
+    --border: #1f2937;
+    --text: #f1f5f9;
+    --muted: #64748b;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --teal: #14b8a6;
+    --pink: #ec4899;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7,9,15,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0.5rem; overflow-x: auto;
+    height: 56px;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    padding: 0.4rem 0.8rem; border-radius: 6px; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--text); background: var(--surface2); }
+  nav .logo { color: var(--text); font-weight: 700; font-size: 0.9rem; margin-right: 1rem; white-space: nowrap; }
+  nav .dot { color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 3rem;
+    max-width: 1100px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--blue); font-size: 0.75rem; font-weight: 600;
+    padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 1.5rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .hero h1 span { background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 0 auto 2.5rem; }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem; max-width: 800px; margin: 0 auto;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1rem; text-align: center;
+  }
+  .stat-card .num { font-size: 1.8rem; font-weight: 800; }
+  .stat-card .label { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-card.blue .num { color: var(--blue); }
+  .stat-card.purple .num { color: var(--purple); }
+  .stat-card.emerald .num { color: var(--emerald); }
+  .stat-card.amber .num { color: var(--amber); }
+  .stat-card.teal .num { color: var(--teal); }
+  .stat-card.pink .num { color: var(--pink); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3.5rem 0 1.5rem;
+  }
+  .phase-badge {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+  }
+  .phase-badge.blue   { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .phase-badge.purple { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid rgba(139,92,246,0.3); }
+  .phase-badge.amber  { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .phase-badge.emerald{ background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+  .phase-badge.teal   { background: rgba(20,184,166,0.15); color: var(--teal); border: 1px solid rgba(20,184,166,0.3); }
+  .phase-badge.pink   { background: rgba(236,72,153,0.15); color: var(--pink); border: 1px solid rgba(236,72,153,0.3); }
+  .section-header h2 { font-size: 1.4rem; font-weight: 700; }
+  .section-header .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* WEEK CARD */
+  .week-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 1.2rem; overflow: hidden;
+  }
+  .week-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.4rem; cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-header:hover { background: var(--surface2); }
+  .week-title { display: flex; align-items: center; gap: 0.8rem; }
+  .week-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .week-num.blue   { background: rgba(59,130,246,0.2); color: var(--blue); }
+  .week-num.purple { background: rgba(139,92,246,0.2); color: var(--purple); }
+  .week-num.amber  { background: rgba(245,158,11,0.2); color: var(--amber); }
+  .week-num.emerald{ background: rgba(16,185,129,0.2); color: var(--emerald); }
+  .week-title h3 { font-size: 0.95rem; font-weight: 600; }
+  .week-meta { display: flex; gap: 0.5rem; align-items: center; }
+  .tag {
+    font-size: 0.68rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    border-radius: 5px; letter-spacing: 0.03em;
+  }
+  .tag.blue   { background: rgba(59,130,246,0.12); color: var(--blue); }
+  .tag.purple { background: rgba(139,92,246,0.12); color: var(--purple); }
+  .tag.teal   { background: rgba(20,184,166,0.12); color: var(--teal); }
+  .tag.pink   { background: rgba(236,72,153,0.12); color: var(--pink); }
+  .week-body { padding: 1.2rem 1.4rem; }
+
+  /* SCHEDULE TABLE */
+  .schedule { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .schedule th {
+    text-align: left; padding: 0.5rem 0.8rem;
+    color: var(--muted); font-size: 0.7rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+  .schedule td { padding: 0.55rem 0.8rem; border-bottom: 1px solid rgba(31,41,55,0.5); vertical-align: top; }
+  .schedule tr:last-child td { border-bottom: none; }
+  .schedule tr:hover td { background: rgba(255,255,255,0.02); }
+  .schedule .day-col { color: var(--muted); font-weight: 600; font-size: 0.75rem; width: 45px; }
+  .schedule .morning { color: #93c5fd; }
+  .schedule .evening { color: #c4b5fd; }
+  .schedule .pe { color: var(--pink); }
+  .schedule .ce { color: var(--teal); }
+  .schedule .sql { color: var(--teal); }
+  .schedule .mock { color: var(--amber); font-weight: 600; }
+  .schedule .rest { color: var(--muted); font-style: italic; }
+
+  .week-notes { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .note-item {
+    font-size: 0.75rem; padding: 0.3rem 0.7rem;
+    border-radius: 6px; border-left: 3px solid;
+  }
+  .note-item.blue   { background: rgba(59,130,246,0.08); border-color: var(--blue); color: #93c5fd; }
+  .note-item.amber  { background: rgba(245,158,11,0.08); border-color: var(--amber); color: #fcd34d; }
+  .note-item.emerald{ background: rgba(16,185,129,0.08); border-color: var(--emerald); color: #6ee7b7; }
+
+  /* SQL TRACK */
+  .sql-track {
+    background: linear-gradient(135deg, rgba(20,184,166,0.06), rgba(59,130,246,0.06));
+    border: 1px solid rgba(20,184,166,0.25);
+    border-radius: 16px; padding: 2rem; margin: 2rem 0;
+  }
+  .sql-track h2 { font-size: 1.3rem; font-weight: 700; color: var(--teal); margin-bottom: 0.4rem; }
+  .sql-track .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+  .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-bottom: 1.5rem; }
+  .platform-card {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem;
+  }
+  .platform-card .phase-label { font-size: 0.68rem; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+  .platform-card .platform-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .platform-card .platform-why { font-size: 0.75rem; color: var(--muted); }
+
+  /* GENERIC TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .data-table th {
+    text-align: left; padding: 0.6rem 1rem;
+    background: var(--surface2); color: var(--muted);
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .data-table th:first-child { border-radius: 8px 0 0 8px; }
+  .data-table th:last-child { border-radius: 0 8px 8px 0; }
+  .data-table td { padding: 0.6rem 1rem; border-bottom: 1px solid rgba(31,41,55,0.6); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .data-table .diff-easy { color: var(--emerald); font-weight: 600; }
+  .data-table .diff-med  { color: var(--amber); font-weight: 600; }
+  .data-table .diff-hard { color: var(--red); font-weight: 600; }
+
+  /* RESOURCES */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .resource-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .resource-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .resource-card .res-area { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin-bottom: 0.5rem; }
+  .resource-card .res-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .resource-card .res-desc { font-size: 0.75rem; color: var(--muted); }
+
+  /* ROUNDS */
+  .rounds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .round-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+  }
+  .round-card .round-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .round-card .round-expect { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .round-card .round-tip {
+    font-size: 0.72rem; padding: 0.4rem 0.6rem;
+    background: rgba(59,130,246,0.08); border-radius: 6px; color: #93c5fd;
+  }
+
+  /* CALLOUT */
+  .callout {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0;
+    font-size: 0.82rem;
+  }
+  .callout .icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .callout.teal { background: rgba(20,184,166,0.07); border-color: rgba(20,184,166,0.25); }
+  .callout.teal .icon { color: var(--teal); }
+  .callout.amber .icon { color: var(--amber); }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* SQL TOPICS BREAKDOWN */
+  .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .topic-block {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem;
+  }
+  .topic-block h4 { font-size: 0.8rem; font-weight: 700; color: var(--teal); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .topic-block ul { list-style: none; }
+  .topic-block ul li { font-size: 0.78rem; color: var(--muted); padding: 0.2rem 0; }
+  .topic-block ul li::before { content: "→ "; color: var(--teal); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--muted); font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">SDE<span class="dot">-2</span> Prep</span>
+  <a href="#overview">Overview</a>
+  <a href="#phase1">Phase 1</a>
+  <a href="#phase2">Phase 2</a>
+  <a href="#sql">SQL Track</a>
+  <a href="#phase3">Phase 3</a>
+  <a href="#phase4">Phase 4</a>
+  <a href="#resources">Resources</a>
+  <a href="#rounds">Interview Rounds</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">📋 16-Week Roadmap</div>
+  <h1>SDE-2 Interview<br/><span>Preparation Plan</span></h1>
+  <p>Top-tier companies — Google, Meta, Amazon, Microsoft, Flipkart, Swiggy, Meesho.<br/>3 hrs/day · 1 hr morning + 2 hrs evening.</p>
+  <div class="stats-grid" id="overview">
+    <div class="stat-card blue"><div class="num">16</div><div class="label">Weeks</div></div>
+    <div class="stat-card purple"><div class="num">~190</div><div class="label">DSA Problems</div></div>
+    <div class="stat-card teal"><div class="num">14+</div><div class="label">SQL Problems</div></div>
+    <div class="stat-card amber"><div class="num">12</div><div class="label">Design Cases</div></div>
+    <div class="stat-card emerald"><div class="num">6+</div><div class="label">Mock Rounds</div></div>
+    <div class="stat-card pink"><div class="num">32+</div><div class="label">PE/CE Sessions</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="callout amber">
+    <span class="icon">⚡</span>
+    <div><strong>Daily Structure:</strong> Morning (1hr) → one focused task: concept OR 1–2 problems → Evening Block A (1hr) solve → Evening Block B (1hr) review + PE/CE/SQL. SQL replaces Evening Block B on <strong>Tue + Thu</strong> during Weeks 1–11.</div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="section-header" id="phase1">
+    <span class="phase-badge blue">Phase 1</span>
+    <h2>DSA Foundation + PE Basics</h2>
+    <span style="color:var(--muted);font-size:0.8rem;">Weeks 1–7</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- Week 1 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W1</div>
+        <h3>Arrays, Strings &amp; Hashing</h3>
+      </div>
+      <div class="week-meta">
+        <span class="tag blue">~18 problems</span>
+        <span class="tag pink">PE Start</span>
+      </div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Arrays concept — patterns + edge cases</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Hashing concept — frequency maps, sets</td><td class="sql">2 problems + <strong>SQL: SELECT, WHERE, ORDER BY, LIMIT, DISTINCT</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Sliding Window concept</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Two Pointers concept</td><td class="sql">2 problems + <strong>SQL: GROUP BY, HAVING, COUNT/SUM/AVG/MAX/MIN</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed problem (mixed)</td><td class="evening">2 problems + review all week</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 problems (timed)</td><td class="pe"><strong>PE: What is prompting? Zero-shot vs Few-shot</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="pe"><strong>PE: Chain-of-Thought prompting — read + experiment</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">Topics: Two Sum, Subarray problems, Anagrams, frequency maps</div>
+        <div class="note-item amber">SQL Platform: SQLZoo (sqlzoo.net)</div>
+        <div class="note-item emerald">PE Resource: Anthropic Prompt Engineering Guide (free, official)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 2 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W2</div>
+        <h3>Binary Search</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~18 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Binary Search concept — left/right/mid patterns</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Rotated array problems — theory</td><td class="sql">2 problems + <strong>SQL: INNER JOIN, LEFT JOIN, RIGHT JOIN</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Find minimum that satisfies condition — template</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Advanced binary search — search spaces</td><td class="sql">2 problems + <strong>SQL: FULL OUTER JOIN, SELF JOIN, CROSS JOIN</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed problem</td><td class="evening">2 problems + revise week 1+2</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 problems</td><td class="pe"><strong>PE: System prompts, roles, tone control</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="pe"><strong>PE: Build a simple prompt — summarizer or classifier</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">Topics: Find in Rotated Array, Median of two sorted arrays, Koko Eating Bananas</div>
+        <div class="note-item amber">SQL Platform: SQLZoo + HackerRank SQL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 3 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W3</div>
+        <h3>Two Pointers + Sliding Window Deep Dive</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~18 problems</span><span class="tag" style="background:rgba(236,72,153,0.12);color:var(--pink);">CE Starts</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Two Pointers patterns — sorted + unsorted</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Sliding Window variations — fixed vs variable</td><td class="sql">2 problems + <strong>SQL: Subqueries (WHERE/FROM/SELECT)</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Mixed Two Pointers problems</td><td class="evening">2 problems + review</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Trapping Rain Water, Container Water</td><td class="sql">2 problems + <strong>SQL: CTEs (WITH clause), correlated subqueries</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 hard problem timed</td><td class="evening">Fix unsolved + review</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 problems</td><td class="pe"><strong>PE: Few-shot prompting patterns + prompt chaining</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: What is context engineering? Context window basics</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">Topics: 3Sum, Container With Most Water, Minimum Window Substring</div>
+        <div class="note-item amber">SQL Platform: HackerRank SQL</div>
+        <div class="note-item emerald">CE Resource: Anthropic context window docs + Simon Willison's blog</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 4 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W4</div>
+        <h3>Recursion + Backtracking</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~16 problems</span><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">quality over quantity</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Recursion tree concept — visualise call stack</td><td class="evening">Subsets + Permutations</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Combination Sum + backtracking template</td><td class="sql">N-Queens + <strong>SQL: CASE WHEN, COALESCE, NULL handling</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Word Search approach</td><td class="evening">Sudoku Solver + review</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">1 hard backtracking problem</td><td class="sql">Revise all + <strong>SQL: String functions, Date functions, CAST</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed problem</td><td class="evening">Fix unsolved</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 problems</td><td class="ce"><strong>CE: Chunking strategies, context limits, token management</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Practice — build a multi-turn conversation prompt</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">Go slow — understand the call tree before coding. Quality over quantity.</div>
+        <div class="note-item blue">SQL Platform: HackerRank SQL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 5 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W5</div>
+        <h3>Linked Lists + Stacks</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~18 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">LL reversal + cycle detection concepts</td><td class="evening">Reverse LL + Detect Cycle</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Merge K lists, reorder LL</td><td class="sql">LRU Cache + <strong>SQL: Window functions intro — ROW_NUMBER, RANK, DENSE_RANK</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Stack problems concept</td><td class="evening">Valid Parentheses, Min Stack</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Monotonic Stack concept + pattern</td><td class="sql">Next Greater Element + <strong>SQL: PARTITION BY, ORDER BY in windows</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed problem</td><td class="evening">Fix unsolved</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 problems</td><td class="ce"><strong>CE: RAG basics — what it is, why it matters for context</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Build a simple RAG flow — concept to prompt design</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">Topics: Reverse LL, Detect Cycle, LRU Cache, Valid Parentheses, Next Greater Element</div>
+        <div class="note-item amber">SQL Platform: pgexercises.com (begin window functions)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 6 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W6</div>
+        <h3>Trees: BFS + BST</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~18 problems</span><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">Mock #1</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">BFS trees concept + level order template</td><td class="evening">Level Order, Zigzag Traversal</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">BST — properties + operations</td><td class="sql">BST Insert, Validate BST + <strong>SQL: LAG, LEAD, NTILE, FIRST_VALUE/LAST_VALUE</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">LCA concept + approach</td><td class="evening">LCA problems</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Serialize/Deserialize — approach</td><td class="sql">Practice problems + <strong>SQL: Running totals, cumulative sums, moving averages</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed problem</td><td class="evening">Fix unsolved</td></tr>
+          <tr><td class="day-col">Sat</td><td class="mock" colspan="2">🎯 Mock #1 — DSA only, 90 min (Pramp) → Debrief + fix weak spots</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Context compression techniques, summarization for long context</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">SQL Platform: pgexercises.com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 7 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num blue">W7</div>
+        <h3>Trees: DFS + Trie</h3>
+      </div>
+      <div class="week-meta"><span class="tag blue">~18 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">DFS trees concept — inorder, preorder, postorder</td><td class="evening">Path Sum, Max Depth</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Tree DP patterns — diameter, max path sum</td><td class="sql">2 problems + <strong>SQL: Indexes, EXPLAIN, query optimization</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Trie — Insert, Search, StartsWith</td><td class="evening">Trie problems</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Trie advanced problems</td><td class="sql">Word Search II + <strong>SQL: Normalization — 1NF, 2NF, 3NF, BCNF</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed mixed tree problem</td><td class="evening">Fix unsolved</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 hard tree problems</td><td class="pe"><strong>PE: Tool use / function calling in prompts — concept + example</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Prompt evaluation — how to test and score prompts</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">SQL Platform: LeetCode SQL (Database section)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="section-header" id="phase2">
+    <span class="phase-badge purple">Phase 2</span>
+    <h2>DSA Advanced + Context Engineering</h2>
+    <span style="color:var(--muted);font-size:0.8rem;">Weeks 8–11</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- Week 8 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num purple">W8</div>
+        <h3>Graphs</h3>
+      </div>
+      <div class="week-meta"><span class="tag purple">~18 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">BFS/DFS on graphs — adjacency list</td><td class="evening">Number of Islands, Flood Fill</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Topological Sort — Kahn's algorithm</td><td class="sql">Course Schedule I + <strong>SQL: Transactions, ACID, isolation levels</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Union-Find concept + path compression</td><td class="evening">Connected Components, Redundant Connection</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Dijkstra's algorithm + Bellman Ford</td><td class="sql">Cheapest Flights + <strong>SQL: LeetCode SQL — 7 Medium problems</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 timed graph problem</td><td class="evening">Review all graphs</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 graph problems</td><td class="ce"><strong>CE: Retrieval Augmented Generation (RAG) — deep dive</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Build a simple RAG flow — concept to prompt design</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">Most people skip graphs — don't</div>
+        <div class="note-item blue">SQL Platform: LeetCode SQL + DataLemur</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 9 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num purple">W9</div>
+        <h3>Dynamic Programming Part 1</h3>
+      </div>
+      <div class="week-meta"><span class="tag purple">~16 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">DP mindset — write recurrence FIRST, code second</td><td class="evening">Fibonacci, Climbing Stairs, House Robber</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">0/1 Knapsack — recurrence + table</td><td class="sql">Coin Change, Target Sum</td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">LCS concept + 2D table</td><td class="evening">Longest Common Subsequence</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Edit Distance — understand the 3 ops</td><td class="sql">Edit Distance + <strong>SQL: LeetCode SQL — 7 Medium/Hard</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 DP problem timed</td><td class="evening">Fix and review</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 hard DP problems</td><td class="ce"><strong>CE: Context compression — summarization for long context</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="pe"><strong>PE: Advanced — ReAct pattern, Tree of Thoughts</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">Understand recurrence relation BEFORE coding — non-negotiable</div>
+        <div class="note-item blue">SQL Platform: LeetCode SQL + DataLemur</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 10 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num purple">W10</div>
+        <h3>Dynamic Programming Part 2</h3>
+      </div>
+      <div class="week-meta"><span class="tag purple">~14 problems</span><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">Mock #2</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">LIS — patience sorting approach</td><td class="evening">LIS + Russian Doll Envelopes</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">DP on grids — state definition</td><td class="evening">Unique Paths, Min Path Sum</td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">DP on trees concept</td><td class="evening">House Robber III, Tree Diameter</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Maximal Square + DP on intervals</td><td class="evening">Burst Balloons</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">1 hard DP problem timed</td><td class="evening">Fix and review</td></tr>
+          <tr><td class="day-col">Sat</td><td class="mock" colspan="2">🎯 Mock #2 — Full DSA round (2 problems, 60 min each) → Debrief + identify gaps</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce"><strong>CE: Prompt evaluation revision</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item amber">DP needs depth, not speed — 14 problems is intentional</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 11 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num purple">W11</div>
+        <h3>Heaps + Advanced Revision</h3>
+      </div>
+      <div class="week-meta"><span class="tag purple">~16 problems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Heap concept — min/max heap, heapify</td><td class="evening">Top K Elements, Kth Largest</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Merge K sorted lists approach</td><td class="sql">Merge K Lists + <strong>SQL: StrataScratch — company-tagged problems</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Two Heaps pattern — median tracking</td><td class="evening">Median from Data Stream</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Task Scheduler approach</td><td class="sql">Task Scheduler + <strong>SQL: StrataScratch — filter by target company</strong></td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Revise your 5 weakest topics from Phase 1+2</td><td class="evening">Mixed revision problems</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">2 mixed hard problems</td><td class="pe"><strong>PE/CE: Revision — summarise all notes</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce">Review all SQL + PE/CE notes</td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">SQL Platform: StrataScratch (company-tagged revision)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQL TRACK -->
+  <div class="sql-track" id="sql">
+    <h2>🗄 SQL Study Track</h2>
+    <p class="subtitle">Parallel track — Tue + Thu evenings, Weeks 1–11 · No extra time needed</p>
+
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="phase-label">Weeks 1–4 · Basics</div>
+        <div class="platform-name">SQLZoo + HackerRank SQL</div>
+        <div class="platform-why">Interactive, runs in browser — best for learning concepts hands-on</div>
+      </div>
+      <div class="platform-card">
+        <div class="phase-label">Weeks 5–7 · Window Functions</div>
+        <div class="platform-name">pgexercises.com</div>
+        <div class="platform-why">Best platform specifically for window functions drill</div>
+      </div>
+      <div class="platform-card">
+        <div class="phase-label">Weeks 8–9 · Interview Style</div>
+        <div class="platform-name">LeetCode SQL + DataLemur</div>
+        <div class="platform-why">Interview-style problems, same format as DSA rounds</div>
+      </div>
+      <div class="platform-card">
+        <div class="phase-label">Weeks 10–11 · Final Prep</div>
+        <div class="platform-name">StrataScratch</div>
+        <div class="platform-why">Company-tagged questions — filter by Google, Amazon, Meta, Flipkart</div>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <span class="icon">★</span>
+      <div><strong>DataLemur</strong> is the closest thing to "LeetCode but for SQL interviews" — built specifically for tech company SQL prep with real questions from top companies and detailed explanations. Bookmark it first.</div>
+    </div>
+
+    <h3 style="font-size:0.95rem;margin:1.5rem 0 0.8rem;color:var(--teal);">Week-by-Week SQL Schedule</h3>
+    <table class="data-table" style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;margin-bottom:1.5rem;">
+      <thead><tr><th>Week</th><th>Tuesday Evening (SQL)</th><th>Thursday Evening (SQL)</th><th>Platform</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>SELECT, WHERE, ORDER BY, LIMIT, DISTINCT</td><td>GROUP BY, HAVING, COUNT / SUM / AVG / MAX / MIN</td><td>SQLZoo</td></tr>
+        <tr><td>2</td><td>INNER JOIN, LEFT JOIN, RIGHT JOIN</td><td>FULL OUTER JOIN, SELF JOIN, CROSS JOIN</td><td>SQLZoo + HackerRank SQL</td></tr>
+        <tr><td>3</td><td>Subqueries (WHERE / FROM / SELECT clause)</td><td>CTEs (WITH clause), correlated subqueries</td><td>HackerRank SQL</td></tr>
+        <tr><td>4</td><td>CASE WHEN, COALESCE, NULL handling</td><td>String functions, Date functions, CAST / CONVERT</td><td>HackerRank SQL</td></tr>
+        <tr><td>5</td><td>Window functions — ROW_NUMBER, RANK, DENSE_RANK</td><td>PARTITION BY, ORDER BY inside windows</td><td>pgexercises.com</td></tr>
+        <tr><td>6</td><td>LAG, LEAD, NTILE, FIRST_VALUE / LAST_VALUE</td><td>Running totals, cumulative sums, moving averages</td><td>pgexercises.com</td></tr>
+        <tr><td>7</td><td>Indexes, EXPLAIN / query plan, query optimization</td><td>Normalization — 1NF, 2NF, 3NF, BCNF</td><td>LeetCode SQL</td></tr>
+        <tr><td>8</td><td>Transactions, ACID, isolation levels</td><td>LeetCode SQL — 7 Medium problems</td><td>LeetCode SQL + DataLemur</td></tr>
+        <tr><td>9</td><td>LeetCode SQL — 7 Medium/Hard problems</td><td>DataLemur company-specific problems</td><td>LeetCode SQL + DataLemur</td></tr>
+        <tr><td>10</td><td>StrataScratch — Google/Meta problems</td><td>StrataScratch — Amazon problems</td><td>StrataScratch</td></tr>
+        <tr><td>11</td><td>StrataScratch — Flipkart/Swiggy problems</td><td>StrataScratch — revision by weak area</td><td>StrataScratch</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:0.95rem;margin:1.5rem 0 1rem;color:var(--teal);">SQL Topics Breakdown</h3>
+    <div class="topics-grid">
+      <div class="topic-block">
+        <h4>Basic — Weeks 1–2</h4>
+        <ul>
+          <li>SELECT, WHERE, ORDER BY, LIMIT, DISTINCT</li>
+          <li>COUNT, SUM, AVG, MAX, MIN</li>
+          <li>GROUP BY, HAVING</li>
+          <li>INNER, LEFT, RIGHT, FULL OUTER JOIN</li>
+          <li>SELF JOIN, CROSS JOIN</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h4>Intermediate — Weeks 3–4</h4>
+        <ul>
+          <li>Subqueries (WHERE / FROM / SELECT)</li>
+          <li>Correlated subqueries</li>
+          <li>CTEs (WITH clause)</li>
+          <li>CASE WHEN, COALESCE, NULLIF</li>
+          <li>String + Date functions</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h4>Advanced — Weeks 5–7</h4>
+        <ul>
+          <li>ROW_NUMBER, RANK, DENSE_RANK</li>
+          <li>NTILE, LAG, LEAD</li>
+          <li>FIRST_VALUE, LAST_VALUE</li>
+          <li>PARTITION BY + ORDER BY in windows</li>
+          <li>Running totals, moving averages</li>
+        </ul>
+      </div>
+      <div class="topic-block">
+        <h4>Internals — Weeks 7–8</h4>
+        <ul>
+          <li>Indexes (B-tree, Hash, Composite)</li>
+          <li>EXPLAIN / query execution plans</li>
+          <li>Normalization 1NF → BCNF</li>
+          <li>Transactions — BEGIN/COMMIT/ROLLBACK</li>
+          <li>ACID + Isolation levels</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:0.95rem;margin:1.5rem 0 1rem;color:var(--teal);">SQL LeetCode Problem List</h3>
+    <table class="data-table" style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;">
+      <thead><tr><th>Difficulty</th><th>Problem</th><th>Key Concept</th></tr></thead>
+      <tbody>
+        <tr><td class="diff-easy">Easy</td><td>175. Combine Two Tables</td><td>LEFT JOIN</td></tr>
+        <tr><td class="diff-easy">Easy</td><td>176. Second Highest Salary</td><td>Subquery + LIMIT OFFSET</td></tr>
+        <tr><td class="diff-easy">Easy</td><td>182. Duplicate Emails</td><td>GROUP BY + HAVING</td></tr>
+        <tr><td class="diff-easy">Easy</td><td>183. Customers Who Never Order</td><td>LEFT JOIN + IS NULL</td></tr>
+        <tr><td class="diff-easy">Easy</td><td>196. Delete Duplicate Emails</td><td>DELETE with subquery</td></tr>
+        <tr><td class="diff-med">Medium</td><td>177. Nth Highest Salary</td><td>Window function / LIMIT</td></tr>
+        <tr><td class="diff-med">Medium</td><td>178. Rank Scores</td><td>DENSE_RANK()</td></tr>
+        <tr><td class="diff-med">Medium</td><td>180. Consecutive Numbers</td><td>LAG or self join</td></tr>
+        <tr><td class="diff-med">Medium</td><td>184. Department Highest Salary</td><td>Subquery + JOIN</td></tr>
+        <tr><td class="diff-med">Medium</td><td>185. Department Top Three Salaries</td><td>DENSE_RANK + PARTITION BY</td></tr>
+        <tr><td class="diff-med">Medium</td><td>197. Rising Temperature</td><td>LAG / self join on dates</td></tr>
+        <tr><td class="diff-med">Medium</td><td>262. Trips and Users</td><td>Multiple JOINs + filtering</td></tr>
+        <tr><td class="diff-hard" style="color:#ef4444;font-weight:600;">Hard</td><td>601. Human Traffic of Stadium</td><td>Window functions + filtering</td></tr>
+        <tr><td class="diff-hard" style="color:#ef4444;font-weight:600;">Hard</td><td>615. Average Salary</td><td>CASE WHEN + AVG</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="section-header" id="phase3">
+    <span class="phase-badge amber">Phase 3</span>
+    <h2>System Design + LLD + AI System Design</h2>
+    <span style="color:var(--muted);font-size:0.8rem;">Weeks 12–14</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="callout amber">
+    <span class="icon">🧠</span>
+    <div>From here, PE/CE integrates directly into system design. AI system design is now asked at top companies — your PE/CE knowledge is a differentiator.</div>
+  </div>
+
+  <!-- Week 12 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num amber" style="background:rgba(245,158,11,0.2);color:var(--amber);">W12</div>
+        <h3>System Design Part 1</h3>
+      </div>
+      <div class="week-meta"><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">5 systems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">CAP theorem, consistent hashing</td><td class="evening">Design URL Shortener</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Caching (Redis), CDN, TTL</td><td class="evening">Design Rate Limiter</td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Message queues (Kafka), async flows</td><td class="evening">Design Notification System</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">SQL vs NoSQL, sharding, replication</td><td class="evening">Design WhatsApp / Chat</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Load balancers, microservices, API gateway</td><td class="evening">Design Instagram Feed</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning">Review + revise all 5 designs</td><td class="evening">Draw final diagrams</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="pe"><strong>PE+CE: Review all notes</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Week 13 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num amber" style="background:rgba(245,158,11,0.2);color:var(--amber);">W13</div>
+        <h3>System Design Part 2 + AI System Design</h3>
+      </div>
+      <div class="week-meta"><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">5 systems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Revise SD concepts — weak areas</td><td class="evening">System Design mock — talk out loud</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Vector databases, embedding models, semantic search</td><td class="ce"><strong>AI System Design: Design a RAG-based search system</strong></td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">LLM caching strategies, prompt versioning</td><td class="evening">Review + diagram</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Read replicas, sharding deep dive</td><td class="evening">Design Twitter / Uber</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Revise all system design diagrams</td><td class="evening">SD mock round</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning ce">AI System Design: Design an LLM-powered product feature</td><td class="pe"><strong>PE+CE: Design a prompt pipeline end-to-end</strong></td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="evening">Review</td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">AI topics: Vector DBs, embedding models, LLM caching, prompt versioning, context window limits in production</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 14 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num amber" style="background:rgba(245,158,11,0.2);color:var(--amber);">W14</div>
+        <h3>Low-Level Design + AI Feature LLD</h3>
+      </div>
+      <div class="week-meta"><span class="tag" style="background:rgba(245,158,11,0.12);color:var(--amber);">5 systems</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">SOLID principles</td><td class="evening">Design Parking Lot</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Strategy + Factory pattern</td><td class="evening">Design Splitwise</td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Observer + Decorator pattern</td><td class="evening">Design Tic-Tac-Toe</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Singleton + Command pattern</td><td class="evening">Design Library Management</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Review all patterns</td><td class="evening">Design BookMyShow</td></tr>
+          <tr><td class="day-col">Sat</td><td class="morning ce">AI LLD: Design a Prompt Manager class (versioning, templating, A/B)</td><td class="evening">Review</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="pe"><strong>PE: Advanced — ReAct pattern, Tree of Thoughts, self-consistency</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="section-header" id="phase4">
+    <span class="phase-badge emerald">Phase 4</span>
+    <h2>Mocks + Behavioral + Final Polish</h2>
+    <span style="color:var(--muted);font-size:0.8rem;">Weeks 15–16</span>
+    <div class="line"></div>
+  </div>
+
+  <!-- Week 15 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num emerald" style="background:rgba(16,185,129,0.2);color:var(--emerald);">W15</div>
+        <h3>Full Mock Rounds</h3>
+      </div>
+      <div class="week-meta"><span class="tag" style="background:rgba(16,185,129,0.12);color:var(--emerald);">Mock Heavy</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="mock">DSA mock — 1 problem timed (45 min)</td><td class="evening">Review + fix</td></tr>
+          <tr><td class="day-col">Tue</td><td class="mock">System Design mock — talk out loud</td><td class="evening">Refine diagrams</td></tr>
+          <tr><td class="day-col">Wed</td><td class="mock">DSA mock — 1 problem timed (45 min)</td><td class="evening">Review</td></tr>
+          <tr><td class="day-col">Thu</td><td class="mock">LLD mock — design one system end to end</td><td class="evening">Review</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Behavioral prep — write 5 STAR stories</td><td class="pe"><strong>PE/CE: Prepare talking points for interviews</strong></td></tr>
+          <tr><td class="day-col">Sat</td><td class="mock" colspan="2">🎯 Full simulation: DSA + System Design (3 hrs) → Debrief</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest">Rest</td><td class="ce">Review all PE/CE + SQL notes</td></tr>
+        </tbody>
+      </table>
+      <div class="week-notes">
+        <div class="note-item blue">PE/CE talking points: RAG, context windows, hallucination mitigation, fine-tuning vs prompting tradeoffs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 16 -->
+  <div class="week-card">
+    <div class="week-header">
+      <div class="week-title">
+        <div class="week-num emerald" style="background:rgba(16,185,129,0.2);color:var(--emerald);">W16</div>
+        <h3>Company-Specific + Final Prep</h3>
+      </div>
+      <div class="week-meta"><span class="tag" style="background:rgba(16,185,129,0.12);color:var(--emerald);">Final Week</span></div>
+    </div>
+    <div class="week-body">
+      <table class="schedule">
+        <thead><tr><th>Day</th><th>Morning (1 hr)</th><th>Evening (2 hrs)</th></tr></thead>
+        <tbody>
+          <tr><td class="day-col">Mon</td><td class="morning">Amazon: Leadership Principles — 2 STAR stories each (all 16)</td><td class="evening">DSA revision — your weakest topics</td></tr>
+          <tr><td class="day-col">Tue</td><td class="morning">Google/Meta: Hard DP + Graph revision</td><td class="evening">System design revision</td></tr>
+          <tr><td class="day-col">Wed</td><td class="morning">Flipkart/Swiggy: Product-scale system design</td><td class="evening">LLD revision</td></tr>
+          <tr><td class="day-col">Thu</td><td class="morning">Microsoft: Culture fit + behavioral prep</td><td class="evening">Mixed mock</td></tr>
+          <tr><td class="day-col">Fri</td><td class="morning">Revise all system design diagrams</td><td class="pe"><strong>PE/CE: Summarize everything into 1-page notes</strong></td></tr>
+          <tr><td class="day-col">Sat</td><td class="mock" colspan="2">🎯 Final full mock — DSA + SD + Behavioral (3 hrs) → Light review</td></tr>
+          <tr><td class="day-col">Sun</td><td class="rest" colspan="2" style="text-align:center;font-size:1rem;padding:1rem;">Rest. You're ready.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section-header" id="resources">
+    <span class="phase-badge blue">Resources</span>
+    <h2>Curated Study Materials</h2>
+    <div class="line"></div>
+  </div>
+  <div class="resources-grid">
+    <div class="resource-card"><div class="res-area">DSA</div><div class="res-name">LeetCode — NeetCode 150</div><div class="res-desc">Best curated problem list for interview prep. Work through by pattern.</div></div>
+    <div class="resource-card"><div class="res-area">System Design</div><div class="res-name">Gaurav Sen (YouTube)</div><div class="res-desc">Best free system design explanations. Start here before the book.</div></div>
+    <div class="resource-card"><div class="res-area">System Design</div><div class="res-name">Designing Data-Intensive Applications</div><div class="res-desc">The bible for distributed systems. Read chapters 1–6 minimum.</div></div>
+    <div class="resource-card"><div class="res-area">LLD</div><div class="res-name">refactoring.guru</div><div class="res-desc">Best visual explanations of all design patterns with examples.</div></div>
+    <div class="resource-card"><div class="res-area">SQL · Weeks 1–4</div><div class="res-name">SQLZoo + HackerRank SQL</div><div class="res-desc">Interactive SQL learning — runs in browser, great for fundamentals.</div></div>
+    <div class="resource-card"><div class="res-area">SQL · Weeks 5–7</div><div class="res-name">pgexercises.com</div><div class="res-desc">Best platform specifically for window functions drill.</div></div>
+    <div class="resource-card"><div class="res-area">SQL · Weeks 8–9</div><div class="res-name">LeetCode SQL + DataLemur</div><div class="res-desc">Interview-style SQL problems. DataLemur has real company questions.</div></div>
+    <div class="resource-card"><div class="res-area">SQL · Weeks 10–11</div><div class="res-name">StrataScratch</div><div class="res-desc">Company-tagged SQL questions — filter by Google, Amazon, Meta.</div></div>
+    <div class="resource-card"><div class="res-area">Prompt Engineering</div><div class="res-name">Anthropic PE Docs + promptingguide.ai</div><div class="res-desc">Official and community guides for modern prompting techniques.</div></div>
+    <div class="resource-card"><div class="res-area">Context Engineering</div><div class="res-name">Anthropic CE Docs + Simon Willison</div><div class="res-desc">Context window management and RAG best practices.</div></div>
+    <div class="resource-card"><div class="res-area">AI System Design</div><div class="res-name">ByteByteGo + Chip Huyen Blog</div><div class="res-desc">AI engineering in production — LLM systems, RAG, evaluation.</div></div>
+    <div class="resource-card"><div class="res-area">Mocks</div><div class="res-name">Pramp.com + Interviewing.io</div><div class="res-desc">Free and paid mock interviews with real engineers. Use both.</div></div>
+  </div>
+
+  <!-- WEEKLY SNAPSHOT -->
+  <div class="section-header">
+    <span class="phase-badge teal">Snapshot</span>
+    <h2>Weekly Snapshot</h2>
+    <div class="line"></div>
+  </div>
+  <table class="data-table" style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;margin-bottom:2rem;">
+    <thead><tr><th>Phase</th><th>Weeks</th><th>Daily Problems</th><th>SQL Time</th><th>PE/CE Time</th></tr></thead>
+    <tbody>
+      <tr><td>Foundation</td><td>1–7</td><td>2–3 problems/day</td><td>Tue + Thu evenings</td><td>Sat/Sun evenings</td></tr>
+      <tr><td>Advanced</td><td>8–11</td><td>2–3 problems/day</td><td>Tue + Thu evenings</td><td>Sat/Sun evenings</td></tr>
+      <tr><td>Design</td><td>12–14</td><td>0 (design focus)</td><td>Integrated in SD</td><td>Integrated daily</td></tr>
+      <tr><td>Mocks</td><td>15–16</td><td>Mock-based</td><td>Revision only</td><td>Revision only</td></tr>
+    </tbody>
+  </table>
+
+  <!-- TOTAL TARGETS -->
+  <div class="section-header">
+    <span class="phase-badge emerald">Targets</span>
+    <h2>Total Targets</h2>
+    <div class="line"></div>
+  </div>
+  <table class="data-table" style="background:rgba(255,255,255,0.02);border-radius:10px;overflow:hidden;margin-bottom:2rem;">
+    <thead><tr><th>Area</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>DSA Problems</td><td>~190 problems (same as 12-week plan — weeks extended, not problems cut)</td></tr>
+      <tr><td>SQL Problems</td><td>14 LeetCode SQL (Easy to Hard) + weekly concept drills + StrataScratch</td></tr>
+      <tr><td>Design Cases</td><td>12 systems designed (10 SD/LLD + 2 AI-specific)</td></tr>
+      <tr><td>Mock Rounds</td><td>6+ full mocks</td></tr>
+      <tr><td>PE/CE Sessions</td><td>32+ dedicated sessions</td></tr>
+      <tr><td>Behavioral Stories</td><td>16 STAR stories (Amazon LPs)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- INTERVIEW ROUNDS -->
+  <div class="section-header" id="rounds">
+    <span class="phase-badge emerald">Rounds</span>
+    <h2>Interview Rounds Cheatsheet</h2>
+    <div class="line"></div>
+  </div>
+  <div class="rounds-grid">
+    <div class="round-card" style="border-color:rgba(59,130,246,0.3);">
+      <div class="round-name" style="color:var(--blue);">DSA Round (×2)</div>
+      <div class="round-expect">2 problems, 45 min each. Mix of Medium and Hard.</div>
+      <div class="round-tip">Think out loud. Clarify constraints before coding.</div>
+    </div>
+    <div class="round-card" style="border-color:rgba(245,158,11,0.3);">
+      <div class="round-name" style="color:var(--amber);">System Design</div>
+      <div class="round-expect">Design a large-scale system in 45–60 min.</div>
+      <div class="round-tip">Start with requirements, estimate scale, then design.</div>
+    </div>
+    <div class="round-card" style="border-color:rgba(139,92,246,0.3);">
+      <div class="round-name" style="color:var(--purple);">Low-Level Design</div>
+      <div class="round-expect">OOP class design in 60 min. Draw + code.</div>
+      <div class="round-tip">Draw class diagrams first. Apply SOLID + patterns.</div>
+    </div>
+    <div class="round-card" style="border-color:rgba(20,184,166,0.3);">
+      <div class="round-name" style="color:var(--teal);">SQL Round</div>
+      <div class="round-expect">Queries, window functions, schema design.</div>
+      <div class="round-tip">Window functions are the most tested at SDE-2 level.</div>
+    </div>
+    <div class="round-card" style="border-color:rgba(236,72,153,0.3);">
+      <div class="round-name" style="color:var(--pink);">Behavioral</div>
+      <div class="round-expect">Situation-based questions tied to competencies.</div>
+      <div class="round-tip">Use STAR format. Be specific — no vague answers.</div>
+    </div>
+    <div class="round-card" style="border-color:rgba(16,185,129,0.3);">
+      <div class="round-name" style="color:var(--emerald);">Hiring Manager</div>
+      <div class="round-expect">Project deep dive + culture fit discussion.</div>
+      <div class="round-tip">Know your past projects deeply — expect tough follow-ups.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  SDE-2 Interview Preparation Plan · 16 Weeks · 3 hrs/day · June 2026<br/>
+  <span style="margin-top:0.4rem;display:block;">See also: <a href="dsa-patterns.html" style="color:var(--blue);text-decoration:none;">DSA Pattern Recognition Guide →</a></span>
+</footer>
+
+</body>
+</html>

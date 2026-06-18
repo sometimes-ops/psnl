@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DSA Pattern Recognition Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07090f; --surface: #0f1219; --surface2: #161b26; --border: #1f2937;
+    --text: #f1f5f9; --muted: #64748b;
+    --blue: #3b82f6; --purple: #8b5cf6; --amber: #f59e0b; --emerald: #10b981;
+    --teal: #14b8a6; --pink: #ec4899; --red: #ef4444; --cyan: #06b6d4;
+    --orange: #f97316; --indigo: #6366f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7,9,15,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem; display: flex; align-items: center; gap: 0.4rem;
+    overflow-x: auto; height: 56px;
+  }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; padding: 0.35rem 0.7rem; border-radius: 6px; white-space: nowrap; transition: all 0.2s; }
+  nav a:hover { color: var(--text); background: var(--surface2); }
+  nav .logo { color: var(--text); font-weight: 700; font-size: 0.9rem; margin-right: 0.8rem; white-space: nowrap; }
+
+  .hero { padding: 5rem 2rem 3rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3); color: var(--purple); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { background: linear-gradient(135deg, var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 1rem; max-width: 580px; margin: 0 auto; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  /* FRAMEWORK */
+  .framework {
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+    border: 1px solid rgba(99,102,241,0.25); border-radius: 16px;
+    padding: 2rem; margin: 2rem 0;
+  }
+  .framework h2 { font-size: 1.1rem; font-weight: 700; color: var(--indigo); margin-bottom: 1.2rem; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+  .step { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  .step-num { font-size: 0.65rem; font-weight: 800; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .step-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.75rem; color: var(--muted); }
+
+  /* CHECKLIST */
+  .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem; margin: 1rem 0; }
+  .check-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.82rem;
+    transition: border-color 0.2s;
+  }
+  .check-item:hover { border-color: var(--purple); }
+  .check-item .arrow { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
+  .check-item .condition { color: var(--muted); flex: 1; }
+  .check-item .answer { font-weight: 600; white-space: nowrap; }
+
+  /* SECTION HEADERS */
+  .section-header { display: flex; align-items: center; gap: 1rem; margin: 3rem 0 1.5rem; }
+  .section-badge { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 6px; }
+  .section-badge.purple { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid rgba(139,92,246,0.3); }
+  .section-badge.amber  { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .section-badge.teal   { background: rgba(20,184,166,0.15); color: var(--teal); border: 1px solid rgba(20,184,166,0.3); }
+  .section-header h2 { font-size: 1.3rem; font-weight: 700; }
+  .section-header .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* PATTERN CARDS */
+  .patterns-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+  .pattern-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .pattern-card:hover { transform: translateY(-3px); }
+  .pattern-header {
+    padding: 1rem 1.2rem; display: flex; align-items: center; gap: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .pattern-num { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; flex-shrink: 0; }
+  .pattern-name { font-size: 0.95rem; font-weight: 700; }
+  .pattern-body { padding: 1rem 1.2rem; }
+
+  .triggers-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+  .trigger-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+  .trigger-tag { font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 5px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  .code-block {
+    background: #0d1117; border: 1px solid #30363d;
+    border-radius: 8px; padding: 0.8rem 1rem;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: #e6edf3; overflow-x: auto; margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  .code-block .kw { color: #ff7b72; }
+  .code-block .cm { color: #8b949e; font-style: italic; }
+  .code-block .fn { color: #d2a8ff; }
+  .code-block .st { color: #a5d6ff; }
+  .code-block .nm { color: #79c0ff; }
+
+  .classics-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.4rem; }
+  .classics { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .classic-tag { font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid; }
+
+  /* Color variants */
+  .c-blue   .pattern-num { background: rgba(59,130,246,0.2); color: var(--blue); }
+  .c-blue   .pattern-header { border-color: rgba(59,130,246,0.15); }
+  .c-blue:hover { border-color: rgba(59,130,246,0.4); }
+  .c-blue   .classic-tag { background: rgba(59,130,246,0.08); color: #93c5fd; border-color: rgba(59,130,246,0.2); }
+
+  .c-purple .pattern-num { background: rgba(139,92,246,0.2); color: var(--purple); }
+  .c-purple .pattern-header { border-color: rgba(139,92,246,0.15); }
+  .c-purple:hover { border-color: rgba(139,92,246,0.4); }
+  .c-purple .classic-tag { background: rgba(139,92,246,0.08); color: #c4b5fd; border-color: rgba(139,92,246,0.2); }
+
+  .c-amber  .pattern-num { background: rgba(245,158,11,0.2); color: var(--amber); }
+  .c-amber  .pattern-header { border-color: rgba(245,158,11,0.15); }
+  .c-amber:hover { border-color: rgba(245,158,11,0.4); }
+  .c-amber  .classic-tag { background: rgba(245,158,11,0.08); color: #fcd34d; border-color: rgba(245,158,11,0.2); }
+
+  .c-emerald .pattern-num { background: rgba(16,185,129,0.2); color: var(--emerald); }
+  .c-emerald .pattern-header { border-color: rgba(16,185,129,0.15); }
+  .c-emerald:hover { border-color: rgba(16,185,129,0.4); }
+  .c-emerald .classic-tag { background: rgba(16,185,129,0.08); color: #6ee7b7; border-color: rgba(16,185,129,0.2); }
+
+  .c-teal   .pattern-num { background: rgba(20,184,166,0.2); color: var(--teal); }
+  .c-teal   .pattern-header { border-color: rgba(20,184,166,0.15); }
+  .c-teal:hover { border-color: rgba(20,184,166,0.4); }
+  .c-teal   .classic-tag { background: rgba(20,184,166,0.08); color: #5eead4; border-color: rgba(20,184,166,0.2); }
+
+  .c-pink   .pattern-num { background: rgba(236,72,153,0.2); color: var(--pink); }
+  .c-pink   .pattern-header { border-color: rgba(236,72,153,0.15); }
+  .c-pink:hover { border-color: rgba(236,72,153,0.4); }
+  .c-pink   .classic-tag { background: rgba(236,72,153,0.08); color: #f9a8d4; border-color: rgba(236,72,153,0.2); }
+
+  .c-orange .pattern-num { background: rgba(249,115,22,0.2); color: var(--orange); }
+  .c-orange .pattern-header { border-color: rgba(249,115,22,0.15); }
+  .c-orange:hover { border-color: rgba(249,115,22,0.4); }
+  .c-orange .classic-tag { background: rgba(249,115,22,0.08); color: #fdba74; border-color: rgba(249,115,22,0.2); }
+
+  .c-cyan   .pattern-num { background: rgba(6,182,212,0.2); color: var(--cyan); }
+  .c-cyan   .pattern-header { border-color: rgba(6,182,212,0.15); }
+  .c-cyan:hover { border-color: rgba(6,182,212,0.4); }
+  .c-cyan   .classic-tag { background: rgba(6,182,212,0.08); color: #67e8f9; border-color: rgba(6,182,212,0.2); }
+
+  .c-red    .pattern-num { background: rgba(239,68,68,0.2); color: var(--red); }
+  .c-red    .pattern-header { border-color: rgba(239,68,68,0.15); }
+  .c-red:hover { border-color: rgba(239,68,68,0.4); }
+  .c-red    .classic-tag { background: rgba(239,68,68,0.08); color: #fca5a5; border-color: rgba(239,68,68,0.2); }
+
+  .c-indigo .pattern-num { background: rgba(99,102,241,0.2); color: var(--indigo); }
+  .c-indigo .pattern-header { border-color: rgba(99,102,241,0.15); }
+  .c-indigo:hover { border-color: rgba(99,102,241,0.4); }
+  .c-indigo .classic-tag { background: rgba(99,102,241,0.08); color: #a5b4fc; border-color: rgba(99,102,241,0.2); }
+
+  /* DP SECTION */
+  .dp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .dp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; border-left: 3px solid var(--purple); }
+  .dp-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--purple); margin-bottom: 0.4rem; }
+  .dp-card .dp-trigger { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem; font-style: italic; }
+  .dp-card table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  .dp-card th { color: var(--muted); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+  .dp-card td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(31,41,55,0.4); }
+  .dp-card tr:last-child td { border-bottom: none; }
+  .dp-card .formula { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #c4b5fd; background: rgba(139,92,246,0.08); border-radius: 5px; padding: 0.3rem 0.5rem; display: inline-block; margin-top: 0.6rem; }
+
+  /* COMBO TABLE */
+  .combo-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .combo-table th { text-align: left; padding: 0.6rem 1rem; background: var(--surface2); color: var(--muted); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .combo-table td { padding: 0.6rem 1rem; border-bottom: 1px solid rgba(31,41,55,0.5); }
+  .combo-table tr:last-child td { border-bottom: none; }
+  .combo-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .combo-badge { font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; background: rgba(139,92,246,0.12); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.2); }
+
+  /* COMPLEXITY TABLE */
+  .complexity-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .complexity-table th { text-align: left; padding: 0.6rem 1rem; background: var(--surface2); color: var(--muted); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+  .complexity-table td { padding: 0.55rem 1rem; border-bottom: 1px solid rgba(31,41,55,0.5); }
+  .complexity-table tr:last-child td { border-bottom: none; }
+  .complexity-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--emerald); }
+
+  /* LEETCODE ORDER */
+  .lc-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .lc-table th { text-align: left; padding: 0.6rem 1rem; background: var(--surface2); color: var(--muted); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .lc-table td { padding: 0.55rem 1rem; border-bottom: 1px solid rgba(31,41,55,0.4); }
+  .lc-table tr:last-child td { border-bottom: none; }
+  .lc-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .lc-ids { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--blue); }
+
+  /* PRACTICE */
+  .practice-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(20,184,166,0.06));
+    border: 1px solid rgba(16,185,129,0.25); border-radius: 14px; padding: 1.5rem;
+  }
+  .practice-box h3 { font-size: 1rem; font-weight: 700; color: var(--emerald); margin-bottom: 0.8rem; }
+  .practice-steps { display: flex; flex-direction: column; gap: 0.6rem; }
+  .practice-step { display: flex; gap: 0.8rem; align-items: flex-start; font-size: 0.82rem; }
+  .practice-step .ps-num { width: 22px; height: 22px; background: rgba(16,185,129,0.2); color: var(--emerald); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800; flex-shrink: 0; }
+  .practice-step .ps-text { color: var(--muted); }
+  .practice-step .ps-text strong { color: var(--text); }
+
+  .callout { display: flex; gap: 0.8rem; align-items: flex-start; border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1rem 0; font-size: 0.82rem; }
+  .callout.purple { background: rgba(139,92,246,0.07); border: 1px solid rgba(139,92,246,0.25); }
+
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">DSA <span style="color:var(--purple)">Patterns</span></span>
+  <a href="#framework">Framework</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#patterns">15 Patterns</a>
+  <a href="#dp">DP Sub-Patterns</a>
+  <a href="#combos">Combos</a>
+  <a href="#complexity">Complexity</a>
+  <a href="#order">Study Order</a>
+  <a href="#practice">Practice Tips</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">🧩 Pattern Recognition</div>
+  <h1>DSA <span>Pattern Guide</span></h1>
+  <p>Interviews don't test if you've seen the problem. They test if you can recognize the pattern. There are ~15 patterns. Every problem ever asked is a variation of these.</p>
+</div>
+
+<div class="container">
+
+  <!-- FRAMEWORK -->
+  <div class="framework" id="framework">
+    <h2>⚡ 4-Step Framework for Any New Problem</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">Step 1</div><div class="step-title">Read & Extract</div><div class="step-desc">What data structure? What constraints? What output type?</div></div>
+      <div class="step"><div class="step-num">Step 2</div><div class="step-title">Match Triggers</div><div class="step-desc">Map keywords in the problem to a known pattern using the checklist below.</div></div>
+      <div class="step"><div class="step-num">Step 3</div><div class="step-title">Brute Force First</div><div class="step-desc">State it out loud — even O(n³) is fine as a starting point.</div></div>
+      <div class="step"><div class="step-num">Step 4</div><div class="step-title">Optimize</div><div class="step-desc">Apply the matched pattern to reduce time/space complexity.</div></div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section-header" id="checklist">
+    <span class="section-badge purple">Mental Checklist</span>
+    <h2>Run This on Every New Problem</h2>
+    <div class="line"></div>
+  </div>
+  <div class="checklist-grid">
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Is array sorted?</span><span class="answer" style="color:var(--blue);">Binary Search / Two Pointers</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Contiguous subarray?</span><span class="answer" style="color:var(--cyan);">Sliding Window</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">All combinations / paths?</span><span class="answer" style="color:var(--pink);">Backtracking / DFS</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Shortest path in graph?</span><span class="answer" style="color:var(--emerald);">BFS</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Tree traversal?</span><span class="answer" style="color:var(--teal);">DFS (inorder/preorder/postorder)</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Optimal value / count?</span><span class="answer" style="color:var(--purple);">Dynamic Programming</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Dependencies / ordering?</span><span class="answer" style="color:var(--amber);">Topological Sort</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">K largest / smallest?</span><span class="answer" style="color:var(--orange);">Heap (Top K Elements)</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Connected components?</span><span class="answer" style="color:var(--indigo);">Union Find</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Prefix / suffix matching?</span><span class="answer" style="color:var(--cyan);">Trie</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Next greater / smaller?</span><span class="answer" style="color:var(--red);">Monotonic Stack</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Cycle in LL / graph?</span><span class="answer" style="color:var(--blue);">Fast & Slow Pointers</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Overlapping ranges?</span><span class="answer" style="color:var(--emerald);">Merge Intervals</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">Median of stream?</span><span class="answer" style="color:var(--pink);">Two Heaps</span></div>
+    <div class="check-item"><span class="arrow">▶</span><span class="condition">None of the above?</span><span class="answer" style="color:var(--amber);">Hash Map</span></div>
+  </div>
+
+  <!-- 15 PATTERNS -->
+  <div class="section-header" id="patterns">
+    <span class="section-badge purple">Core Patterns</span>
+    <h2>The 15 Patterns</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="patterns-grid">
+
+    <div class="pattern-card c-cyan">
+      <div class="pattern-header"><div class="pattern-num">01</div><div class="pattern-name">Sliding Window</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">contiguous subarray</span><span class="trigger-tag">longest/shortest substring</span><span class="trigger-tag">max sum of size K</span><span class="trigger-tag">at most K distinct</span></div>
+        <div class="code-block"><span class="nm">left</span> = <span class="nm">0</span>
+<span class="kw">for</span> <span class="nm">right</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(arr)):
+    <span class="cm"># expand: add arr[right]</span>
+    <span class="kw">while</span> window_invalid:
+        <span class="cm"># shrink: remove arr[left]</span>
+        <span class="nm">left</span> += <span class="nm">1</span>
+    update_answer</div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Longest Substring Without Repeat</span><span class="classic-tag">Minimum Window Substring</span><span class="classic-tag">Max Sum Subarray Size K</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-blue">
+      <div class="pattern-header"><div class="pattern-num">02</div><div class="pattern-name">Two Pointers</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">sorted array</span><span class="trigger-tag">pair with target sum</span><span class="trigger-tag">palindrome</span><span class="trigger-tag">remove duplicates in-place</span></div>
+        <div class="code-block"><span class="nm">left</span>, <span class="nm">right</span> = <span class="nm">0</span>, <span class="fn">len</span>(arr) - <span class="nm">1</span>
+<span class="kw">while</span> <span class="nm">left</span> &lt; <span class="nm">right</span>:
+    <span class="kw">if</span> condition_met: <span class="kw">return</span> result
+    <span class="kw">elif</span> need_larger: <span class="nm">left</span> += <span class="nm">1</span>
+    <span class="kw">else</span>: <span class="nm">right</span> -= <span class="nm">1</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Two Sum II</span><span class="classic-tag">3Sum</span><span class="classic-tag">Container With Most Water</span><span class="classic-tag">Trapping Rain Water</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-teal">
+      <div class="pattern-header"><div class="pattern-num">03</div><div class="pattern-name">Fast & Slow Pointers</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">cycle in linked list</span><span class="trigger-tag">middle of LL</span><span class="trigger-tag">happy number</span><span class="trigger-tag">start of cycle</span></div>
+        <div class="code-block"><span class="nm">slow</span>, <span class="nm">fast</span> = head, head
+<span class="kw">while</span> <span class="nm">fast</span> <span class="kw">and</span> <span class="nm">fast</span>.next:
+    <span class="nm">slow</span> = <span class="nm">slow</span>.next
+    <span class="nm">fast</span> = <span class="nm">fast</span>.next.next
+    <span class="kw">if</span> <span class="nm">slow</span> == <span class="nm">fast</span>:
+        <span class="cm"># cycle detected</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Linked List Cycle</span><span class="classic-tag">Find Middle of LL</span><span class="classic-tag">Happy Number</span><span class="classic-tag">Find Duplicate</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-blue">
+      <div class="pattern-header"><div class="pattern-num">04</div><div class="pattern-name">Binary Search</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">sorted array + search</span><span class="trigger-tag">find min that satisfies X</span><span class="trigger-tag">rotated sorted array</span></div>
+        <div class="code-block"><span class="nm">left</span>, <span class="nm">right</span> = <span class="nm">0</span>, <span class="fn">len</span>(arr) - <span class="nm">1</span>
+<span class="kw">while</span> <span class="nm">left</span> &lt;= <span class="nm">right</span>:
+    <span class="nm">mid</span> = <span class="nm">left</span> + (<span class="nm">right</span> - <span class="nm">left</span>) // <span class="nm">2</span>
+    <span class="kw">if</span> arr[<span class="nm">mid</span>] == target: <span class="kw">return</span> <span class="nm">mid</span>
+    <span class="kw">elif</span> arr[<span class="nm">mid</span>] &lt; target: <span class="nm">left</span> = <span class="nm">mid</span> + <span class="nm">1</span>
+    <span class="kw">else</span>: <span class="nm">right</span> = <span class="nm">mid</span> - <span class="nm">1</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Search Rotated Array</span><span class="classic-tag">Koko Eating Bananas</span><span class="classic-tag">Median of Two Sorted Arrays</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-emerald">
+      <div class="pattern-header"><div class="pattern-num">05</div><div class="pattern-name">Merge Intervals</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">overlapping intervals</span><span class="trigger-tag">meeting rooms</span><span class="trigger-tag">insert interval</span><span class="trigger-tag">scheduling</span></div>
+        <div class="code-block">intervals.<span class="fn">sort</span>(key=<span class="kw">lambda</span> x: x[<span class="nm">0</span>])
+<span class="nm">merged</span> = [intervals[<span class="nm">0</span>]]
+<span class="kw">for</span> start, end <span class="kw">in</span> intervals[<span class="nm">1</span>:]:
+    <span class="kw">if</span> start &lt;= merged[-<span class="nm">1</span>][<span class="nm">1</span>]:
+        merged[-<span class="nm">1</span>][<span class="nm">1</span>] = <span class="fn">max</span>(merged[-<span class="nm">1</span>][<span class="nm">1</span>], end)
+    <span class="kw">else</span>: merged.<span class="fn">append</span>([start, end])</div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Merge Intervals</span><span class="classic-tag">Insert Interval</span><span class="classic-tag">Meeting Rooms II</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-emerald">
+      <div class="pattern-header"><div class="pattern-num">06</div><div class="pattern-name">BFS</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">shortest path</span><span class="trigger-tag">minimum steps/moves</span><span class="trigger-tag">level order traversal</span><span class="trigger-tag">word ladder</span></div>
+        <div class="code-block"><span class="nm">queue</span> = <span class="fn">deque</span>([start]); <span class="nm">visited</span> = {start}; <span class="nm">steps</span>=<span class="nm">0</span>
+<span class="kw">while</span> <span class="nm">queue</span>:
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(<span class="nm">queue</span>)):
+        <span class="nm">node</span> = <span class="nm">queue</span>.<span class="fn">popleft</span>()
+        <span class="kw">if</span> <span class="nm">node</span> == target: <span class="kw">return</span> <span class="nm">steps</span>
+        <span class="kw">for</span> nb <span class="kw">in</span> <span class="fn">neighbors</span>(<span class="nm">node</span>):
+            <span class="kw">if</span> nb <span class="kw">not in</span> <span class="nm">visited</span>:
+                <span class="nm">visited</span>.<span class="fn">add</span>(nb); <span class="nm">queue</span>.<span class="fn">append</span>(nb)
+    <span class="nm">steps</span> += <span class="nm">1</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Level Order Traversal</span><span class="classic-tag">Word Ladder</span><span class="classic-tag">Rotting Oranges</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-pink">
+      <div class="pattern-header"><div class="pattern-num">07</div><div class="pattern-name">DFS + Backtracking</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">all combinations/subsets</span><span class="trigger-tag">all paths</span><span class="trigger-tag">generate all valid...</span><span class="trigger-tag">constraint satisfaction</span></div>
+        <div class="code-block"><span class="kw">def</span> <span class="fn">backtrack</span>(start, current):
+    <span class="kw">if</span> base_case:
+        result.<span class="fn">append</span>(current[:])
+        <span class="kw">return</span>
+    <span class="kw">for</span> choice <span class="kw">in</span> choices:
+        current.<span class="fn">append</span>(choice)
+        <span class="fn">backtrack</span>(next_start, current)
+        current.<span class="fn">pop</span>() <span class="cm"># undo choice</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Subsets</span><span class="classic-tag">Permutations</span><span class="classic-tag">N-Queens</span><span class="classic-tag">Word Search</span><span class="classic-tag">Sudoku Solver</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-purple">
+      <div class="pattern-header"><div class="pattern-num">08</div><div class="pattern-name">Dynamic Programming</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">number of ways to...</span><span class="trigger-tag">min/max cost</span><span class="trigger-tag">can you reach X</span><span class="trigger-tag">longest subsequence</span></div>
+        <div class="code-block"><span class="cm"># Define state: dp[i] = answer for subproblem i</span>
+<span class="cm"># Find recurrence: dp[i] = f(dp[i-1], dp[i-2], ...)</span>
+<span class="cm"># Base case: dp[0], dp[1]</span>
+<span class="cm"># Build bottom-up or top-down with memo</span>
+<span class="cm"># See DP Sub-Patterns section below ↓</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Climbing Stairs</span><span class="classic-tag">Coin Change</span><span class="classic-tag">LCS</span><span class="classic-tag">Edit Distance</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-red">
+      <div class="pattern-header"><div class="pattern-num">09</div><div class="pattern-name">Monotonic Stack</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">next greater element</span><span class="trigger-tag">next smaller element</span><span class="trigger-tag">daily temperatures</span><span class="trigger-tag">histogram</span></div>
+        <div class="code-block"><span class="nm">stack</span> = [] <span class="cm"># stores indices</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(arr)):
+    <span class="kw">while</span> <span class="nm">stack</span> <span class="kw">and</span> arr[<span class="nm">stack</span>[-<span class="nm">1</span>]] &lt; arr[i]:
+        idx = <span class="nm">stack</span>.<span class="fn">pop</span>()
+        <span class="cm"># arr[i] is next greater for arr[idx]</span>
+    <span class="nm">stack</span>.<span class="fn">append</span>(i)</div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Daily Temperatures</span><span class="classic-tag">Next Greater Element</span><span class="classic-tag">Largest Rectangle Histogram</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-orange">
+      <div class="pattern-header"><div class="pattern-num">10</div><div class="pattern-name">Top K Elements (Heap)</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">K largest/smallest</span><span class="trigger-tag">K most frequent</span><span class="trigger-tag">K closest points</span><span class="trigger-tag">find median from stream</span></div>
+        <div class="code-block"><span class="kw">import</span> heapq
+<span class="nm">heap</span> = [] <span class="cm"># min-heap of size K for K largest</span>
+<span class="kw">for</span> num <span class="kw">in</span> nums:
+    heapq.<span class="fn">heappush</span>(<span class="nm">heap</span>, num)
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="nm">heap</span>) &gt; k:
+        heapq.<span class="fn">heappop</span>(<span class="nm">heap</span>)
+<span class="cm"># heap[0] is Kth largest</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Kth Largest Element</span><span class="classic-tag">Top K Frequent</span><span class="classic-tag">K Closest Points</span><span class="classic-tag">Task Scheduler</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-indigo">
+      <div class="pattern-header"><div class="pattern-num">11</div><div class="pattern-name">Union Find</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">connected components</span><span class="trigger-tag">are these nodes connected</span><span class="trigger-tag">accounts merge</span><span class="trigger-tag">redundant connection</span></div>
+        <div class="code-block"><span class="nm">parent</span> = <span class="fn">list</span>(<span class="fn">range</span>(n))
+<span class="kw">def</span> <span class="fn">find</span>(x):
+    <span class="kw">if</span> <span class="nm">parent</span>[x] != x:
+        <span class="nm">parent</span>[x] = <span class="fn">find</span>(<span class="nm">parent</span>[x]) <span class="cm"># path compression</span>
+    <span class="kw">return</span> <span class="nm">parent</span>[x]
+<span class="kw">def</span> <span class="fn">union</span>(x, y):
+    px, py = <span class="fn">find</span>(x), <span class="fn">find</span>(y)
+    <span class="kw">if</span> px == py: <span class="kw">return</span> <span class="kw">False</span> <span class="cm"># cycle</span>
+    <span class="nm">parent</span>[px] = py; <span class="kw">return</span> <span class="kw">True</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Connected Components</span><span class="classic-tag">Redundant Connection</span><span class="classic-tag">Accounts Merge</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-amber">
+      <div class="pattern-header"><div class="pattern-num">12</div><div class="pattern-name">Topological Sort</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">course prerequisites</span><span class="trigger-tag">task dependencies</span><span class="trigger-tag">build order</span><span class="trigger-tag">cycle in directed graph</span></div>
+        <div class="code-block">in_degree = [<span class="nm">0</span>] * n; graph = <span class="fn">defaultdict</span>(list)
+<span class="nm">queue</span> = <span class="fn">deque</span>([i <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n) <span class="kw">if</span> in_degree[i]==<span class="nm">0</span>])
+<span class="nm">order</span> = []
+<span class="kw">while</span> <span class="nm">queue</span>:
+    node = <span class="nm">queue</span>.<span class="fn">popleft</span>(); <span class="nm">order</span>.<span class="fn">append</span>(node)
+    <span class="kw">for</span> nb <span class="kw">in</span> graph[node]:
+        in_degree[nb] -= <span class="nm">1</span>
+        <span class="kw">if</span> in_degree[nb] == <span class="nm">0</span>: <span class="nm">queue</span>.<span class="fn">append</span>(nb)</div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Course Schedule I & II</span><span class="classic-tag">Alien Dictionary</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-cyan">
+      <div class="pattern-header"><div class="pattern-num">13</div><div class="pattern-name">Trie</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">prefix search</span><span class="trigger-tag">autocomplete</span><span class="trigger-tag">word dictionary</span><span class="trigger-tag">longest common prefix</span></div>
+        <div class="code-block"><span class="kw">class</span> <span class="fn">TrieNode</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.children = {}; self.is_end = <span class="kw">False</span>
+<span class="kw">class</span> <span class="fn">Trie</span>:
+    <span class="kw">def</span> <span class="fn">insert</span>(self, word):
+        node = self.root
+        <span class="kw">for</span> ch <span class="kw">in</span> word:
+            <span class="kw">if</span> ch <span class="kw">not in</span> node.children:
+                node.children[ch] = <span class="fn">TrieNode</span>()
+            node = node.children[ch]
+        node.is_end = <span class="kw">True</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Implement Trie</span><span class="classic-tag">Word Search II</span><span class="classic-tag">Replace Words</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-pink">
+      <div class="pattern-header"><div class="pattern-num">14</div><div class="pattern-name">Two Heaps</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">median of stream</span><span class="trigger-tag">sliding window median</span><span class="trigger-tag">balance two groups</span></div>
+        <div class="code-block"><span class="nm">max_heap</span> = [] <span class="cm"># lower half (negate values)</span>
+<span class="nm">min_heap</span> = [] <span class="cm"># upper half</span>
+<span class="kw">def</span> <span class="fn">add</span>(num):
+    heapq.<span class="fn">heappush</span>(<span class="nm">max_heap</span>, -num)
+    heapq.<span class="fn">heappush</span>(<span class="nm">min_heap</span>, -heapq.<span class="fn">heappop</span>(<span class="nm">max_heap</span>))
+    <span class="kw">if</span> <span class="fn">len</span>(<span class="nm">min_heap</span>) > <span class="fn">len</span>(<span class="nm">max_heap</span>):
+        heapq.<span class="fn">heappush</span>(<span class="nm">max_heap</span>, -heapq.<span class="fn">heappop</span>(<span class="nm">min_heap</span>))</div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Find Median from Data Stream</span><span class="classic-tag">Sliding Window Median</span></div>
+      </div>
+    </div>
+
+    <div class="pattern-card c-amber">
+      <div class="pattern-header"><div class="pattern-num">15</div><div class="pattern-name">Bit Manipulation</div></div>
+      <div class="pattern-body">
+        <div class="triggers-label">Triggers</div>
+        <div class="trigger-tags"><span class="trigger-tag">single non-duplicate</span><span class="trigger-tag">missing number</span><span class="trigger-tag">O(1) space required</span><span class="trigger-tag">bitmask subsets</span></div>
+        <div class="code-block"><span class="nm">n</span> ^ <span class="nm">n</span> = <span class="nm">0</span>         <span class="cm"># XOR with itself = 0</span>
+<span class="nm">n</span> ^ <span class="nm">0</span> = <span class="nm">n</span>         <span class="cm"># XOR with 0 = itself</span>
+<span class="nm">n</span> & (<span class="nm">n</span>-<span class="nm">1</span>) == <span class="nm">0</span>   <span class="cm"># power of 2 check</span>
+<span class="nm">n</span> & (-<span class="nm">n</span>)           <span class="cm"># isolate lowest set bit</span></div>
+        <div class="classics-label">Classic Problems</div>
+        <div class="classics"><span class="classic-tag">Single Number</span><span class="classic-tag">Missing Number</span><span class="classic-tag">Counting Bits</span><span class="classic-tag">Power of Two</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DP SUB-PATTERNS -->
+  <div class="section-header" id="dp">
+    <span class="section-badge purple">DP Deep Dive</span>
+    <h2>6 DP Sub-Patterns</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="callout purple">
+    <span style="font-size:1rem;">💡</span>
+    <div>Learn these 6 and you can solve 90% of DP problems. Always <strong>write the recurrence relation before touching code</strong>.</div>
+  </div>
+
+  <div class="dp-grid">
+    <div class="dp-card">
+      <h4>1. 0/1 Knapsack</h4>
+      <div class="dp-trigger">Pick or skip each item, capacity constraint, each item used once</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>0/1 Knapsack</td><td>Classic pick/skip</td></tr>
+        <tr><td>Subset Sum</td><td>Can we reach target?</td></tr>
+        <tr><td>Partition Equal Subset</td><td>Split into two equal halves</td></tr>
+        <tr><td>Target Sum</td><td>Assign +/- to reach target</td></tr>
+      </tbody></table>
+      <div class="formula">dp[i][w] = max(dp[i-1][w], dp[i-1][w-wt] + val)</div>
+    </div>
+    <div class="dp-card">
+      <h4>2. Unbounded Knapsack</h4>
+      <div class="dp-trigger">Same items can be reused unlimited times</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>Coin Change</td><td>Min coins to reach amount</td></tr>
+        <tr><td>Coin Change II</td><td>Number of ways</td></tr>
+        <tr><td>Rod Cutting</td><td>Max profit from cutting</td></tr>
+      </tbody></table>
+      <div class="formula">dp[w] = max(dp[w], dp[w - wt[i]] + val[i])</div>
+    </div>
+    <div class="dp-card">
+      <h4>3. Fibonacci / Linear DP</h4>
+      <div class="dp-trigger">Current state depends on previous 1–2 states</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>Climbing Stairs</td><td>Ways to reach step N</td></tr>
+        <tr><td>House Robber</td><td>Max rob without adjacent</td></tr>
+        <tr><td>Min Cost Climbing Stairs</td><td>Minimum cost</td></tr>
+        <tr><td>Jump Game</td><td>Can you reach end?</td></tr>
+      </tbody></table>
+      <div class="formula">dp[i] = dp[i-1] + dp[i-2]</div>
+    </div>
+    <div class="dp-card">
+      <h4>4. LCS — Two Sequences</h4>
+      <div class="dp-trigger">Two strings/arrays, find common pattern or min edit</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>LCS</td><td>Classic longest common</td></tr>
+        <tr><td>Edit Distance</td><td>Min ops to convert</td></tr>
+        <tr><td>Wildcard Matching</td><td>Pattern matching</td></tr>
+      </tbody></table>
+      <div class="formula">if s1[i]==s2[j]: dp[i][j]=1+dp[i-1][j-1]</div>
+    </div>
+    <div class="dp-card">
+      <h4>5. LPS — Palindrome</h4>
+      <div class="dp-trigger">Single string, find palindromic substructure</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>Longest Palindromic Subsequence</td><td>Classic</td></tr>
+        <tr><td>Min deletions for palindrome</td><td>Derived from LPS</td></tr>
+        <tr><td>Palindrome Partitioning II</td><td>Min cuts</td></tr>
+      </tbody></table>
+      <div class="formula">if s[i]==s[j]: dp[i][j]=2+dp[i+1][j-1]</div>
+    </div>
+    <div class="dp-card">
+      <h4>6. DP on Intervals</h4>
+      <div class="dp-trigger">dp[i][j] = best answer for range [i..j]</div>
+      <table><thead><tr><th>Problem</th><th>Variation</th></tr></thead><tbody>
+        <tr><td>Burst Balloons</td><td>Max coins</td></tr>
+        <tr><td>Matrix Chain Mult</td><td>Min cost</td></tr>
+        <tr><td>Strange Printer</td><td>Min turns</td></tr>
+      </tbody></table>
+      <div class="formula">for k: dp[i][j]=min(dp[i][k]+dp[k+1][j]+cost)</div>
+    </div>
+  </div>
+
+  <!-- COMBOS -->
+  <div class="section-header" id="combos">
+    <span class="section-badge amber">Advanced</span>
+    <h2>Pattern Combinations (Hard Problems)</h2>
+    <div class="line"></div>
+  </div>
+  <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem;">Hard problems are usually 2 patterns combined. When you see a hard problem, ask: <strong style="color:var(--text);">"What are the TWO patterns here?"</strong></p>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+    <table class="combo-table">
+      <thead><tr><th>Pattern Combo</th><th>Example Problem</th></tr></thead>
+      <tbody>
+        <tr><td><span class="combo-badge">BFS</span> + <span class="combo-badge">HashSet</span></td><td>Word Ladder</td></tr>
+        <tr><td><span class="combo-badge">Binary Search</span> + <span class="combo-badge">Greedy</span></td><td>Capacity to Ship Packages</td></tr>
+        <tr><td><span class="combo-badge">DP</span> + <span class="combo-badge">Binary Search</span></td><td>LIS in O(n log n)</td></tr>
+        <tr><td><span class="combo-badge">DFS</span> + <span class="combo-badge">Memoization</span></td><td>Unique Paths with Obstacles</td></tr>
+        <tr><td><span class="combo-badge">Heap</span> + <span class="combo-badge">BFS</span></td><td>Dijkstra's Algorithm</td></tr>
+        <tr><td><span class="combo-badge">Sliding Window</span> + <span class="combo-badge">HashSet</span></td><td>Longest Substring Without Repeating</td></tr>
+        <tr><td><span class="combo-badge">Trie</span> + <span class="combo-badge">DFS</span></td><td>Word Search II</td></tr>
+        <tr><td><span class="combo-badge">Monotonic Stack</span> + <span class="combo-badge">DP</span></td><td>Maximum Rectangle in Histogram</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMPLEXITY -->
+  <div class="section-header" id="complexity">
+    <span class="section-badge teal">Reference</span>
+    <h2>Time Complexity Cheatsheet</h2>
+    <div class="line"></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+    <table class="complexity-table">
+      <thead><tr><th>Pattern</th><th>Typical Time</th><th>Typical Space</th></tr></thead>
+      <tbody>
+        <tr><td>Sliding Window</td><td class="mono">O(n)</td><td class="mono">O(1) or O(k)</td></tr>
+        <tr><td>Two Pointers</td><td class="mono">O(n)</td><td class="mono">O(1)</td></tr>
+        <tr><td>Binary Search</td><td class="mono">O(log n)</td><td class="mono">O(1)</td></tr>
+        <tr><td>BFS / DFS</td><td class="mono">O(V + E)</td><td class="mono">O(V)</td></tr>
+        <tr><td>Dynamic Programming</td><td class="mono">O(n²) typical</td><td class="mono">O(n) or O(n²)</td></tr>
+        <tr><td>Heap (Top K)</td><td class="mono">O(n log k)</td><td class="mono">O(k)</td></tr>
+        <tr><td>Union Find</td><td class="mono">O(α(n)) ≈ O(1)</td><td class="mono">O(n)</td></tr>
+        <tr><td>Topological Sort</td><td class="mono">O(V + E)</td><td class="mono">O(V)</td></tr>
+        <tr><td>Trie</td><td class="mono">O(m) per op</td><td class="mono">O(m × n)</td></tr>
+        <tr><td>Backtracking</td><td class="mono">O(n! or 2ⁿ)</td><td class="mono">O(n)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STUDY ORDER -->
+  <div class="section-header" id="order">
+    <span class="section-badge purple">Study Order</span>
+    <h2>LeetCode Problems by Pattern</h2>
+    <div class="line"></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+    <table class="lc-table">
+      <thead><tr><th>Week</th><th>Pattern</th><th>LeetCode Problem IDs</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Arrays + Hashing</td><td class="lc-ids">1, 217, 238, 49, 347</td></tr>
+        <tr><td>1</td><td>Sliding Window</td><td class="lc-ids">121, 3, 424, 567, 76</td></tr>
+        <tr><td>2</td><td>Binary Search</td><td class="lc-ids">704, 74, 33, 153, 4</td></tr>
+        <tr><td>3</td><td>Two Pointers</td><td class="lc-ids">125, 167, 15, 11, 42</td></tr>
+        <tr><td>4</td><td>Backtracking</td><td class="lc-ids">78, 46, 39, 51, 79</td></tr>
+        <tr><td>5</td><td>Linked List</td><td class="lc-ids">206, 141, 21, 19, 143</td></tr>
+        <tr><td>5</td><td>Stack / Queue</td><td class="lc-ids">20, 155, 739, 84, 146</td></tr>
+        <tr><td>6–7</td><td>Trees (BFS + DFS)</td><td class="lc-ids">102, 104, 226, 572, 105</td></tr>
+        <tr><td>7</td><td>Trie</td><td class="lc-ids">208, 211, 212</td></tr>
+        <tr><td>8</td><td>Graphs</td><td class="lc-ids">200, 133, 417, 207, 210</td></tr>
+        <tr><td>8</td><td>Union Find</td><td class="lc-ids">323, 684, 721</td></tr>
+        <tr><td>9</td><td>DP Basics</td><td class="lc-ids">70, 198, 322, 300, 1143</td></tr>
+        <tr><td>10</td><td>DP Advanced</td><td class="lc-ids">72, 312, 10, 115</td></tr>
+        <tr><td>11</td><td>Heap</td><td class="lc-ids">215, 973, 295, 621</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PRACTICE TIPS -->
+  <div class="section-header" id="practice">
+    <span class="section-badge teal">Practice Method</span>
+    <h2>How to Build Pattern Recognition</h2>
+    <div class="line"></div>
+  </div>
+  <div class="practice-box">
+    <h3>After Every Problem You Solve — Do These 3 Things</h3>
+    <div class="practice-steps">
+      <div class="practice-step"><div class="ps-num">1</div><div class="ps-text"><strong>TAG IT</strong> — Which pattern was this? Write it down.</div></div>
+      <div class="practice-step"><div class="ps-num">2</div><div class="ps-text"><strong>TRIGGER</strong> — What in the problem statement told you the pattern?</div></div>
+      <div class="practice-step"><div class="ps-num">3</div><div class="ps-text"><strong>TEMPLATE</strong> — Write 5-line pseudocode of the core idea you used.</div></div>
+    </div>
+    <div style="margin-top:1.2rem;padding:1rem;background:rgba(255,255,255,0.04);border-radius:8px;">
+      <div style="font-size:0.75rem;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Daily Recognition Drill (From Week 1)</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Take a new problem → Read only the first 3–4 lines → Before coding, write: <strong style="color:var(--text);">"This is a ___ pattern because ___"</strong> → Then verify. Do this 10 times/day. After 3 weeks, pattern recognition becomes instinctive.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  DSA Pattern Recognition Guide · SDE-2 Interview Prep · Updated May 2026<br/>
+  <span style="margin-top:0.4rem;display:block;"><a href="sde2-prep-plan.html" style="color:var(--purple);text-decoration:none;">← Back to 12-Week Prep Plan</a></span>
+</footer>
+
+</body>
+</html>
